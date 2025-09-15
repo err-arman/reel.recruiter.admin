@@ -1,0 +1,14 @@
+services:
+  reel-recruits-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_API=https://api.reel-recruits.com
+        - VITE_APP_URL=https://portal.reel-recruits.com
+        - VITE_STORAGE_API=https://api.reel-recruits.com/storage/
+        - VITE_STORAGE_VIDEO_API=https://api.reel-recruits.com/storage/video
+    ports:
+      - "3002:80"
+    container_name: reel-recruits-dashboard
+    restart: unless-stopped
